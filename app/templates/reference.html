@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reference Upload</title>
+</head>
+<body>
+    <h1>Upload Reference</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="Title"><br>
+        <input type="url" name="pdf_url" placeholder="PDF URL"><br>
+        <input type="file" name="pdf_file"><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h2>Uploaded References</h2>
+    <ul>
+        {% for ref in references %}
+            <li>
+                <strong>{{ ref.title }}</strong><br>
+                {% if ref.pdf_url %}
+                    <a href="{{ ref.pdf_url }}" target="_blank">PDF Link</a><br>
+                {% endif %}
+                {% if ref.pdf_file %}
+                    <a href="{{ url_for('static', filename='uploads/' + ref.pdf_file.split('/')[-1]) }}">View Uploaded PDF</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

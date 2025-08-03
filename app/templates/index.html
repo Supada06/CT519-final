@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Final Exam Project</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('myresearch') }}">My Research</a></li>
+                <li><a href="{{ url_for('reference') }}">References</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Student Information</h2>
+        <p>Name: Supada Sutta</p>
+        <p>Student ID: 67130709</p>
+<p>GitHub Repository: <a href="https://github.com/Supada06/CT519-final" target="_blank">View Source Code</a></p>
+    </main>
+    <footer>
+        <p>&copy; 2023 Supada Sutta</p>
+    </footer>
+</body>
+</html>
